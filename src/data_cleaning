@@ -1,0 +1,44 @@
+
+import pandas as pd
+from pathlib import Path
+
+# Locate the raw data folder
+data_folder = Path("data/raw")
+
+# List our four datasets
+files = {
+    "Summary": "plsdb_summary_raw.csv",
+    "AMR": "plsdb_amr_raw.csv",
+    "PlasmidFinder": "plsdb_plasmidfinder_raw.csv",
+    "MOB Typing": "plsdb_mobtyping_raw.csv"
+}
+
+# Inspect each dataset
+for dataset_name, filename in files.items():
+
+    print("\n" + "=" * 50)
+    print("DATASET:", dataset_name)
+    print("=" * 50)
+
+    file_path = data_folder / filename
+
+    try:
+        df = pd.read_csv(file_path, low_memory=False)
+
+        print("Number of rows:", df.shape[0])
+        print("Number of columns:", df.shape[1])
+
+        print("\nColumn names:")
+        print(df.columns.tolist())
+
+        print("\nFirst 5 records:")
+        print(df.head())
+
+        print("\nMissing values:")
+        print(df.isnull().sum().head(10))
+
+    except FileNotFoundError:
+        print("File not found:", filename)
+
+    except Exception as error:
+        print("Error reading file:", error)
