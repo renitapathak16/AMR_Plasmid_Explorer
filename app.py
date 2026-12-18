@@ -50,25 +50,25 @@ st.markdown("""
     color: #34252A;
 }
 
-/* 2. Sidebar */
+/* 2. Sidebar — sage green from the metric cards */
 [data-testid="stSidebar"],
 [data-testid="stSidebar"] > div {
-    background-color: #6E2236 !important;
+    background-color: #CCD2AB !important;
 }
 
 [data-testid="stSidebar"] * {
-    color: #F5F2EC;
+    color: #34252A !important;
 }
 
 [data-testid="stSidebar"] h1,
 [data-testid="stSidebar"] h2,
 [data-testid="stSidebar"] h3 {
-    color: #FFFFFF !important;
+    color: #6E2236 !important;
 }
 
 /* Sidebar navigation */
 [data-testid="stSidebar"] [data-testid="stRadio"] label {
-    color: #FFFFFF !important;
+    color: #34252A !important;
 }
 
 /* 3. Headings */
